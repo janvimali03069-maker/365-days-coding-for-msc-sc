@@ -1,0 +1,64 @@
+
+#include <stdio.h>
+#include <string.h>
+
+int min(int a, int b, int c)
+{
+    int m = a;
+    if (b < m)
+        m = b;
+    if (c < m)
+        m = c;
+    return m;
+}
+
+int editDistance(char s1[], char s2[])
+{
+    int m = strlen(s1);
+    int n = strlen(s2);
+
+    int dp[m + 1][n + 1];
+
+    for (int i = 0; i <= m; i++)
+        dp[i][0] = i;
+
+    for (int j = 0; j <= n; j++)
+        dp[0][j] = j;
+
+    for (int i = 1; i <= m; i++)
+    {
+        for (int j = 1; j <= n; j++)
+        {
+            if (s1[i - 1] == s2[j - 1])
+            {
+                dp[i][j] = dp[i - 1][j - 1];
+            }
+            else
+            {
+                dp[i][j] = 1 + min(
+                    dp[i][j - 1],     // Insert
+                    dp[i - 1][j],     // Delete
+                    dp[i - 1][j - 1]  // Replace
+                );
+            }
+        }
+    }
+
+    return dp[m][n];
+}
+
+int main()
+{
+    char s1[100], s2[100];
+
+    printf("Enter first string: ");
+    scanf("%99s", s1);
+
+    printf("Enter second string: ");
+    scanf("%99s", s2);
+
+    printf("Edit Distance = %d",
+           editDistance(s1, s2));
+
+    return 0;
+}
