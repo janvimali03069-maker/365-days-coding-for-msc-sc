@@ -1,0 +1,2 @@
+# Print a constant number
+print(10)
