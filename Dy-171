@@ -1,0 +1,80 @@
+import React, { useState } from "react";
+import "./App.css";
+
+function App() {
+  const [tweet, setTweet] = useState("");
+  const [posts, setPosts] = useState([
+    {
+      id: 1,
+      name: "Janvi Mali",
+      username: "@janvi",
+      message: "Hello everyone! Welcome to my Twitter clone."
+    }
+  ]);
+
+  function addTweet() {
+    if (tweet.trim() === "") return;
+
+    const newPost = {
+      id: Date.now(),
+      name: "Janvi Mali",
+      username: "@janvi",
+      message: tweet
+    };
+
+    setPosts([newPost, ...posts]);
+    setTweet("");
+  }
+
+  return (
+    <div className="container">
+
+      <aside className="sidebar">
+        <h1>𝕏</h1>
+        <h3>🏠 Home</h3>
+        <h3>🔍 Explore</h3>
+        <h3>🔔 Notifications</h3>
+        <h3>✉️ Messages</h3>
+        <h3>👤 Profile</h3>
+        <button className="post-btn" onClick={addTweet}>
+          Post
+        </button>
+      </aside>
+
+      <main className="feed">
+        <h2>Home</h2>
+
+        <div className="create-post">
+          <textarea
+            placeholder="What is happening?!"
+            value={tweet}
+            onChange={(e) => setTweet(e.target.value)}
+          />
+
+          <button onClick={addTweet}>Post</button>
+        </div>
+
+        {posts.map((post) => (
+          <div className="post" key={post.id}>
+            <h3>{post.name} <span>{post.username}</span></h3>
+            <p>{post.message}</p>
+            <div className="actions">
+              💬 Reply &nbsp;&nbsp; 🔁 Repost &nbsp;&nbsp; ❤️ Like
+            </div>
+          </div>
+        ))}
+      </main>
+
+      <aside className="trending">
+        <h2>What's happening?</h2>
+        <p>#Technology</p>
+        <p>#ReactJS</p>
+        <p>#Programming</p>
+        <p>#ArtificialIntelligence</p>
+      </aside>
+
+    </div>
+  );
+}
+
+export default App;
